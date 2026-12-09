@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа 3</title>
+        <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Обработка изображений</h1>
+            <p>Лабораторная работа №3 · Вариант 13</p>
+        </header>
+
+        <section class="panel controls">
+            <div class="file-row">
+                <label class="button" for="fileInput">Выбрать изображение</label>
+                <input id="fileInput" type="file" accept="image/*">
+                <span id="fileName">Файл не выбран</span>
+            </div>
+
+            <div class="settings">
+                <label class="field">
+                    <span>Метод обработки</span>
+                    <select id="method">
+                        <option value="sharpen">Повышение резкости (Лаплас)</option>
+                        <option value="niblack">Локальный порог (Ниблэк)</option>
+                        <option value="sauvola">Локальный порог (Саувола)</option>
+                        <option value="adaptive">Адаптивный порог</option>
+                    </select>
+                </label>
+
+                <label class="field" id="windowField">
+                    <span>Размер окна: <b id="windowValue">15</b></span>
+                    <input id="windowSize" type="range" min="3" max="31" step="2" value="15">
+                </label>
+
+                <label class="field" id="niblackField">
+                    <span>Коэффициент k: <b id="niblackValue">-0.20</b></span>
+                    <input id="niblackK" type="range" min="-0.50" max="0.50" step="0.05" value="-0.20">
+                </label>
+
+                <label class="field" id="sauvolaField" hidden>
+                    <span>Коэффициент k: <b id="sauvolaValue">0.20</b></span>
+                    <input id="sauvolaK" type="range" min="0.05" max="0.50" step="0.05" value="0.20">
+                </label>
+
+                <label class="field" id="adaptiveField" hidden>
+                    <span>Смещение C: <b id="adaptiveValue">7</b></span>
+                    <input id="adaptiveC" type="range" min="0" max="30" step="1" value="7">
+                </label>
+
+                <label class="field" id="sharpenField" hidden>
+                    <span>Сила повышения резкости: <b id="sharpenValue">5.0</b></span>
+                    <input id="sharpenAmount" type="range" min="0" max="100" step="1" value="5">
+                </label>
+            </div>
+
+            <div class="actions">
+                <button id="resetButton" disabled>Вернуть оригинал</button>
+            </div>
+            <p id="status" class="status">Выберите изображение для начала работы.</p>
+        </section>
+
+        <section class="images">
+            <article class="panel image-panel">
+                <h2>Исходное изображение</h2>
+                <div class="canvas-wrap" id="originalWrap">
+                    <canvas id="originalCanvas"></canvas>
+                    <span>Здесь появится изображение</span>
+                </div>
+                <p id="originalInfo" class="image-info"></p>
+            </article>
+
+            <article class="panel image-panel">
+                <h2>Результат</h2>
+                <div class="canvas-wrap" id="resultWrap">
+                    <canvas id="resultCanvas"></canvas>
+                    <span>Здесь появится результат</span>
+                </div>
+                <p id="resultInfo" class="image-info"></p>
+            </article>
+        </section>
+    </main>
+
+        <script src="js/app.js"></script>
+</body>
+</html>
