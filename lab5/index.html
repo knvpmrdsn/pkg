@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Лабораторная работа №5 — Вариант 13</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <h1>Алгоритмы отсечения отрезков и многоугольников</h1>
+        </div>
+    </header>
+
+    <main>
+
+        <aside class="panel">
+
+            <div class="section">
+                <h2>РЕЖИМ РАБОТЫ</h2>
+
+                <div class="tabs">
+                    <button id="segTab" class="active">Отрезки</button>
+                    <button id="polyTab">Многоугольники</button>
+                </div>
+
+                <div id="algoText" class="hint">
+                    Сазерленд — Коэн (основной) и Лианг — Барски (сравнение);
+                    предварительный AABB-фильтр.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>ОТСЕКАЮЩЕЕ ОКНО</h2>
+
+                <div class="grid2">
+                    <div>
+                        <label>X min</label>
+                        <input id="xmin" type="number" value="-5" step="0.5">
+                    </div>
+
+                    <div>
+                        <label>Y min</label>
+                        <input id="ymin" type="number" value="-3" step="0.5">
+                    </div>
+
+                    <div>
+                        <label>X max</label>
+                        <input id="xmax" type="number" value="5" step="0.5">
+                    </div>
+
+                    <div>
+                        <label>Y max</label>
+                        <input id="ymax" type="number" value="3" step="0.5">
+                    </div>
+                </div>
+
+                <div class="buttonrow">
+                    <button id="applyWindow">Применить окно</button>
+                    <button id="resetWindow">Сбросить</button>
+                    <button id="runClip" class="primary">
+                        Выполнить отсечение
+                    </button>
+                </div>
+
+                <div class="buttonrow">
+                    <button id="drawModeBtn">
+                        Режим добавления объектов: выкл.
+                    </button>
+                </div>
+
+                <label for="inputFile">
+                    Загрузить входные данные (.txt)
+                </label>
+
+                <input
+                    id="inputFile"
+                    type="file"
+                    accept=".txt,.dat,text/plain"
+                >
+
+                <div id="fileInfo" class="hint">
+                    Формат: число отрезков, координаты отрезков,
+                    затем Xmin Ymin Xmax Ymax.
+                </div>
+
+                <div id="statsPanel" class="statsPanel"></div>
+            </div>
+
+            <div class="section" id="segmentControls">
+                <h2>ДОБАВИТЬ ОТРЕЗОК</h2>
+
+                <div class="grid2">
+                    <div>
+                        <label>X₁</label>
+                        <input id="x1" type="number" value="-8" step="0.5">
+                    </div>
+
+                    <div>
+                        <label>Y₁</label>
+                        <input id="y1" type="number" value="1" step="0.5">
+                    </div>
+
+                    <div>
+                        <label>X₂</label>
+                        <input id="x2" type="number" value="8" step="0.5">
+                    </div>
+
+                    <div>
+                        <label>Y₂</label>
+                        <input id="y2" type="number" value="-1" step="0.5">
+                    </div>
+                </div>
+
+                <div class="buttonrow">
+                    <button id="addSegment" class="primary">
+                        Добавить отрезок
+                    </button>
+
+                    <button id="randomSegments">
+                        Примеры
+                    </button>
+                </div>
+            </div>
+
+            <div class="section hidden" id="polygonControls">
+                <h2>СОЗДАТЬ МНОГОУГОЛЬНИК</h2>
+
+                <div class="grid2">
+                    <div>
+                        <label>X вершины</label>
+                        <input id="px" type="number" value="-7" step="0.5">
+                    </div>
+
+                    <div>
+                        <label>Y вершины</label>
+                        <input id="py" type="number" value="0" step="0.5">
+                    </div>
+                </div>
+
+                <div class="buttonrow">
+                    <button id="addVertex">
+                        Добавить вершину
+                    </button>
+
+                    <button id="finishPolygon" class="primary">
+                        Завершить
+                    </button>
+                </div>
+
+                <div class="buttonrow">
+                    <button id="samplePolygon">
+                        Загрузить пример
+                    </button>
+
+                    <button id="clearDraft" class="danger">
+                        Очистить ввод
+                    </button>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>ОБЪЕКТЫ</h2>
+
+                <div id="objectList"></div>
+
+                <div class="buttonrow">
+                    <button id="clearAll" class="danger">
+                        Удалить все
+                    </button>
+                </div>
+            </div>
+
+        </aside>
+
+        <section class="workspace">
+
+            <div class="panel canvasPanel">
+
+                <div class="canvasTop">
+                    <strong>ГРАФИЧЕСКАЯ ОБЛАСТЬ</strong>
+
+                    <div class="canvasActions">
+                        <button
+                            id="toggleGrid"
+                            title="Показать или скрыть сетку"
+                        >
+                            Сетка
+                        </button>
+
+                        <button
+                            id="resetView"
+                            title="Вернуть координатную сетку по центру"
+                        >
+                            По центру
+                        </button>
+                    </div>
+                </div>
+
+                <canvas
+                    id="canvas"
+                    width="1100"
+                    height="700"
+                ></canvas>
+
+                <div class="status">
+                    <span class="coord" id="mouseCoord">
+                        x: — · y: —
+                    </span>
+                </div>
+
+            </div>
+
+            <div id="result" class="hidden"></div>
+
+        </section>
+
+    </main>
+
+    <script src="js/config.js" defer></script>
+    <script src="js/algorithms/segment-clipping.js" defer></script>
+    <script src="js/algorithms/polygon-geometry.js" defer></script>
+    <script src="js/algorithms/weiler-atherton.js" defer></script>
+    <script src="js/app.js" defer></script>
+
+</body>
+</html>
