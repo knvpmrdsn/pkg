@@ -1,0 +1,374 @@
+:root {
+    color-scheme: dark;
+    --line: #2b394a;
+    --muted: #9aaec3;
+    --accent: #61e4c9;
+    --panel: #151e2b;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    background: #0b111b;
+    color: #edf4ff;
+    font:
+        14px/1.35 "Segoe UI",
+        Arial,
+        sans-serif;
+    margin: 0 auto;
+    max-width: 1920px;
+}
+header,
+form,
+.line,
+.tools,
+.turn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+header {
+    padding: 14px 22px;
+    gap: 14px;
+    border-bottom: 1px solid var(--line);
+}
+h1 {
+    font-size: 21px;
+    letter-spacing: -0.4px;
+    margin: 0;
+}
+form {
+    margin-left: auto;
+    color: var(--muted);
+}
+#seed {
+    width: 105px;
+    text-align: left;
+}
+input,
+button {
+    border: 1px solid #354459;
+    background: #0e1723;
+    border-radius: 7px;
+    color: inherit;
+    font: inherit;
+    min-width: 0;
+    height: 34px;
+    padding: 0 8px;
+}
+input {
+    width: 100%;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    color: #eef6ff;
+}
+input:focus-visible,
+button:focus-visible {
+    outline: 1px solid var(--accent);
+}
+button {
+    cursor: pointer;
+    background: #202d40;
+    padding: 0 13px;
+    color: #e3edf8;
+    font-weight: 500;
+}
+button:hover {
+    border-color: var(--accent);
+}
+#shuffle {
+    display: grid;
+    place-items: center;
+    padding: 0 8px;
+}
+.primary {
+    background: var(--accent);
+    border-color: transparent;
+    color: #072e2c;
+    font-weight: 650;
+}
+.primary:hover {
+    background: #94f3de;
+}
+main {
+    padding: 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 14px;
+    min-height: calc(100dvh - 67px);
+}
+.panel,
+.view {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+    min-width: 0;
+}
+.panel {
+    padding: 16px;
+}
+.views {
+    display: grid;
+    grid-template-rows: minmax(320px, 1.95fr) minmax(185px, 1fr) auto;
+    gap: 12px;
+    min-width: 0;
+}
+.view {
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 45%, #1a2a3e, #101927 80%);
+}
+.small {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+canvas {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+#orbit {
+    cursor: grab;
+}
+#orbit:active {
+    cursor: grabbing;
+}
+strong,
+.tools,
+.help,
+#zoom {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    pointer-events: none;
+}
+strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+.tools {
+    pointer-events: auto;
+    left: auto;
+    right: 13px;
+    top: 10px;
+    gap: 5px;
+}
+.tools button {
+    font-size: 12px;
+    height: 29px;
+    padding: 0 9px;
+}
+#home {
+    font-size: 19px;
+}
+button[aria-pressed="true"],
+#topology {
+    color: var(--accent);
+    background: #153633;
+    border-color: #246156;
+}
+.help,
+#zoom {
+    top: auto;
+    bottom: 12px;
+    color: var(--muted);
+    font-size: 12px;
+}
+#zoom {
+    left: auto;
+    right: 14px;
+}
+em {
+    font: 12px monospace;
+    color: var(--muted);
+    margin-left: 5px;
+}
+h2 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+aside h2:not(:first-child) {
+    border-top: 1px solid var(--line);
+    padding-top: 15px;
+    margin-top: 16px;
+}
+.row,
+.coords {
+    display: grid;
+    grid-template-columns: 85px repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: 6px;
+    margin: 8px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+.coords {
+    text-align: center;
+    font: 12px monospace;
+}
+.coords span:nth-child(2) {
+    color: #ff9097;
+}
+.coords span:nth-child(3) {
+    color: #61e4c9;
+}
+.coords span:last-child {
+    color: #8cbaff;
+}
+.turn {
+    color: var(--muted);
+    font-size: 13px;
+    white-space: nowrap;
+    margin-top: 12px;
+}
+#turn {
+    width: 70px;
+    flex-shrink: 0;
+}
+#slider {
+    accent-color: var(--accent);
+    padding: 0;
+}
+#reset {
+    width: 100%;
+    margin-top: 12px;
+}
+#error {
+    color: #ffadb1;
+    font-size: 12px;
+}
+#matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font: 13px monospace;
+    text-align: center;
+    margin-top: 13px;
+    table-layout: fixed;
+}
+td {
+    border: 1px solid var(--line);
+    background: #101925;
+    height: 32px;
+    font-size: clamp(10px, 1vw, 13px);
+}
+.line {
+    justify-content: space-between;
+}
+#topology {
+    font: 12px monospace;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+#stats,
+#shape {
+    display: flex;
+    gap: 8px 24px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+}
+#stats b {
+    display: block;
+    color: white;
+    font: 15px monospace;
+    margin-top: 3px;
+}
+#shape {
+    border-top: 1px solid var(--line);
+    padding-top: 9px;
+    gap: 5px 15px;
+}
+@media (max-height: 820px) {
+    main {
+        padding: 9px;
+        gap: 9px;
+        min-height: calc(100dvh - 55px);
+    }
+    header {
+        padding: 8px 16px;
+    }
+    .panel {
+        padding: 12px;
+    }
+    .views {
+        grid-template-rows: minmax(278px, 1.8fr) minmax(156px, 1fr) auto;
+        gap: 9px;
+    }
+    aside h2:not(:first-child) {
+        padding-top: 10px;
+        margin-top: 10px;
+    }
+    .row,
+    .coords {
+        margin: 6px 0;
+    }
+    td {
+        height: 28px;
+    }
+}
+@media (max-width: 980px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+    .views {
+        grid-template-rows: 390px 205px auto;
+    }
+    header {
+        flex-wrap: wrap;
+    }
+    aside {
+        width: 100%;
+    }
+}
+@media (max-width: 620px) {
+    .small {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 225px;
+    }
+    .views {
+        grid-template-rows: 340px auto auto;
+    }
+    form {
+        margin: 0;
+        width: 100%;
+    }
+    #seed {
+        flex: 1;
+    }
+    h1 {
+        font-size: 18px;
+    }
+    strong {
+        left: 9px;
+        font-size: 13px;
+    }
+    .tools {
+        right: 7px;
+    }
+    .tools button {
+        padding: 0 6px;
+    }
+    .help {
+        font-size: 10px;
+        left: 8px;
+    }
+    #stats {
+        gap: 8px 13px;
+    }
+}
+@media (max-width: 480px) {
+    .mainview strong {
+        display: none;
+    }
+    .tools {
+        left: 8px;
+        justify-content: center;
+    }
+    .tools button {
+        padding: 0 9px;
+    }
+}
